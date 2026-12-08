@@ -9,7 +9,7 @@
 
   // Materialized, read-only site data. Written offline by scripts/materialize.ts
   // + scripts/publish.ts. Create with: npx wrangler kv namespace create DATA
-  "kv_namespaces": [{ "binding": "DATA", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
+  "kv_namespaces": [{ "binding": "DATA", "id": "414d140c93c647daaa837cfbd73adff7" }],
 
   // Source of truth (players, measurements, schools). Create with:
   //   npx wrangler d1 create mockdraftable
@@ -17,7 +17,7 @@
     {
       "binding": "DB",
       "database_name": "mockdraftable",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "ab9ef57f-b43a-4425-9d20-ecd28928889e",
       "migrations_dir": "migrations",
     },
   ],
