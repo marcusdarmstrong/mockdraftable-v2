@@ -50,7 +50,7 @@ drift apart.
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `player/<id>` | player, primary position, best measurements, percentiles at **every** position, top-10 comparisons at each eligible position |
 | `stats/<pos>` | count/mean/stddev per measurable (position pages)                                                                            |
-| `meta`        | draft year range, positions with listed players                                                                              |
+| `meta`        | positions with listed players                                                                                                |
 
 `publish` overwrites records in place and deletes the ones the build no longer
 has (removed players). It isn't atomic: the Worker lets the edge cache each

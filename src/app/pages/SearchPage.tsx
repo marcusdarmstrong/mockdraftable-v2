@@ -1,7 +1,7 @@
 import type { MetaRecord } from '../../data/kv-schema.ts';
 import { formatMeasurement, getMeasurableById, isNonCombine } from '../../domain/measurables.ts';
 import { getPositionById } from '../../domain/positions.ts';
-import type { SearchOptions } from '../../domain/search.ts';
+import type { DraftRange, SearchOptions } from '../../domain/search.ts';
 import type { PositionId } from '../../domain/types.ts';
 import type { SearchResult } from '../../server/data.ts';
 import { MeasurableSelect, YearRange } from '../client/SearchFilters.tsx';
@@ -18,11 +18,13 @@ import styles from './SearchPage.module.css';
 
 export function SearchPage({
   meta,
+  draftRange,
   positionId,
   options,
   results,
 }: {
   meta: MetaRecord;
+  draftRange: DraftRange;
   positionId: PositionId;
   options: SearchOptions;
   results: { results: SearchResult[]; hasNextPage: boolean };
@@ -39,8 +41,8 @@ export function SearchPage({
         <YearRange
           key={`${options.beginYear}-${options.endYear}`}
           search={search}
-          min={meta.minDraftYear}
-          max={meta.maxDraftYear}
+          min={draftRange.first}
+          max={draftRange.last}
         />
         <h2 className={cx(text.h2Small, styles.filterHeading)}>Position</h2>
         <PositionPicker

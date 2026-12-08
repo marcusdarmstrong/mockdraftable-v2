@@ -9,7 +9,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
+  draftRangeQuery,
   legacyIdQuery,
+  parseDraftRangeRow,
   parseLegacyIdRow,
   parseRosterRows,
   parseSearchRows,
@@ -37,7 +39,7 @@ const players: Array<[number, string, string, string, number, number | null, num
   [4, 'keith-bulluck', 'Keith', 'Bulluck', 2000, null, 0, null],
   [5, 'jamarr-chase', "Ja'Marr", 'Chase', 2021, null, 0, null],
   [6, 'pending-quarterback', 'Pending', 'Quarterback', 2012, null, 1, null],
-  [7, 'novelty-quarterback', 'Novelty', 'Quarterback', 2012, null, 2, null],
+  [7, 'novelty-quarterback', 'Novelty', 'Quarterback', 1967, null, 2, null],
   [8, 'free-agent', 'Free', 'Agent', 2010, null, 0, null],
   [9, 'mystery-back', 'Mystery', 'Back', 2011, null, 0, null],
   [10, 'fullback-runner', 'Fullback', 'Runner', 2013, null, 0, null],
@@ -226,12 +228,22 @@ describe('typeaheadQuery', () => {
     expect(find("JA'MARR CH")).toEqual(["Ja'Marr Chase"]);
   });
   it('includes players of every status', () => {
-    // Same draft class, so by name.
-    expect(find('quarterback')).toEqual(['Novelty Quarterback', 'Pending Quarterback']);
+    // Newest class first: the pending 2012 player, then the 1967 novelty one.
+    expect(find('quarterback')).toEqual(['Pending Quarterback', 'Novelty Quarterback']);
   });
   it('limits results, and finds nothing for an empty query', () => {
     expect(find('luck', 2)).toHaveLength(2);
     expect(find(" '. ")).toEqual([]);
+  });
+});
+
+describe('draftRangeQuery', () => {
+  it('spans listed players only', () => {
+    // The 1967 novelty player, the pending 2012 one and the unlisted free agent don't count.
+    expect(parseDraftRangeRow(first(draftRangeQuery(1)))).toEqual({ first: 2000, last: 2021 });
+  });
+  it('is null when nobody is listed', () => {
+    expect(parseDraftRangeRow(first(draftRangeQuery(999)))).toBeNull();
   });
 });
 

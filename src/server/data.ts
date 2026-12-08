@@ -3,7 +3,9 @@ import { env } from 'cloudflare:workers';
 
 import { kvKeys, type MetaRecord, type PlayerRecord, type StatsRecord } from '../data/kv-schema.ts';
 import {
+  draftRangeQuery,
   legacyIdQuery,
+  parseDraftRangeRow,
   parseLegacyIdRow,
   parseRosterRows,
   parseSearchRows,
@@ -16,7 +18,7 @@ import {
   type Query,
 } from '../data/queries.ts';
 import { ATH, getPositionById } from '../domain/positions.ts';
-import type { SearchOptions } from '../domain/search.ts';
+import type { DraftRange, SearchOptions } from '../domain/search.ts';
 import {
   toSummary,
   type Comparison,
@@ -50,6 +52,10 @@ export const getMeta = async (): Promise<MetaRecord> => {
   if (!meta) throw new DataUnavailableError();
   return meta;
 };
+
+/** Live from D1, like search itself, so a newly imported class is searchable at once. */
+export const getDraftRange = async (): Promise<DraftRange | null> =>
+  parseDraftRangeRow(await first(draftRangeQuery(getPositionById(ATH)!.key)));
 
 export const getStats = (pos: PositionId): Promise<StatsRecord | null> => readRecord(kvKeys.stats(pos));
 

@@ -34,8 +34,6 @@ export const kvKeys = readOnly({
 
 export interface MetaRecord {
   generatedAt: string;
-  minDraftYear: number;
-  maxDraftYear: number;
   /** Positions with at least one listed player (v_roster), in canonical order. */
   positions: PositionId[];
   playerCount: number;

@@ -172,13 +172,8 @@ const playerRecords: PlayerRecord[] = timed('comparisons', () =>
   }),
 );
 
-// Search's draft-class range spans listed players only, not pending or novelty
-// entries (one novelty player is in the 1967 class).
-const drafts = players.filter((p) => p.status === 'OKAY').map((p) => p.draft);
 const meta: MetaRecord = {
   generatedAt: new Date().toISOString(),
-  minDraftYear: Math.min(...drafts),
-  maxDraftYear: Math.max(...drafts),
   positions: sortPositionIds(positions.map((p) => p.id).filter((id) => rosters.has(id))),
   playerCount: players.length,
 };
@@ -237,7 +232,6 @@ console.log(`
 Materialized
   players:   ${players.length} (${players.filter((p) => p.status === 'OKAY').length} listed)
   positions: ${meta.positions.length} with rosters
-  drafts:    ${meta.minDraftYear}-${meta.maxDraftYear}
   KV keys:   ${entries.length} in ${files.length} file(s), ${mb(totalBytes)} total
   largest:   ${largest.key} (${mb(largest.bytes)})
   output:    ${outDir}

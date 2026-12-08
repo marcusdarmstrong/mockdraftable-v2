@@ -3,9 +3,17 @@ import type { ReactNode } from 'react';
 import type { MetaRecord } from '../data/kv-schema.ts';
 import { getMeasurableById } from '../domain/measurables.ts';
 import { ATH, getPositionById } from '../domain/positions.ts';
-import type { SearchOptions } from '../domain/search.ts';
+import type { DraftRange, SearchOptions } from '../domain/search.ts';
 import type { PositionId } from '../domain/types.ts';
-import { getMeta, getPlayer, getPlayerView, getStats, resolveLegacyId, searchPlayers } from '../server/data.ts';
+import {
+  getDraftRange,
+  getMeta,
+  getPlayer,
+  getPlayerView,
+  getStats,
+  resolveLegacyId,
+  searchPlayers,
+} from '../server/data.ts';
 import { EmbedPage, type EmbedTab } from './pages/EmbedPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { MessagePage } from './pages/MessagePage.tsx';
@@ -48,11 +56,11 @@ const intParam = (params: URLSearchParams, name: string) => {
   return Number.isInteger(value) && value > 0 ? value : undefined;
 };
 
-export const parseSearchOptions = (meta: MetaRecord, params: URLSearchParams): SearchOptions => {
+export const parseSearchOptions = (draftRange: DraftRange, params: URLSearchParams): SearchOptions => {
   const measurable = params.get('measurable');
   return {
-    beginYear: intParam(params, 'beginYear') ?? meta.minDraftYear,
-    endYear: intParam(params, 'endYear') ?? meta.maxDraftYear,
+    beginYear: intParam(params, 'beginYear') ?? draftRange.first,
+    endYear: intParam(params, 'endYear') ?? draftRange.last,
     sort: params.get('sort') === 'ASC' ? 'ASC' : 'DESC',
     page: intParam(params, 'page') ?? 1,
     ...(measurable !== null && getMeasurableById(measurable) !== undefined ? { measurable } : {}),
@@ -105,13 +113,17 @@ export async function resolveRoute(url: URL): Promise<Route> {
   if (pathname === '/search') {
     const positionId = searchParams.has('position') ? validPosition(meta, searchParams.get('position')) : ATH;
     if (positionId === undefined) return notFound();
-    const options = parseSearchOptions(meta, searchParams);
+    const draftRange = await getDraftRange();
+    if (draftRange === null) return notFound();
+    const options = parseSearchOptions(draftRange, searchParams);
     const results = await searchPlayers(positionId, options);
     if (!results) return notFound();
     return page({
       name: 'search',
       title: 'Advanced Search - MockDraftable',
-      content: <SearchPage meta={meta} positionId={positionId} options={options} results={results} />,
+      content: (
+        <SearchPage meta={meta} draftRange={draftRange} positionId={positionId} options={options} results={results} />
+      ),
     });
   }
 

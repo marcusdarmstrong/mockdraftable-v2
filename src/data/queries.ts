@@ -7,7 +7,7 @@
 import { readOnly } from 'lifetimes';
 
 import { getMeasurableById } from '../domain/measurables.ts';
-import { SEARCH_PAGE_SIZE, type SearchOptions } from '../domain/search.ts';
+import { SEARCH_PAGE_SIZE, type DraftRange, type SearchOptions } from '../domain/search.ts';
 import type { Measurement, PlayerId, PlayerSummary, PositionKey } from '../domain/types.ts';
 import { integer, optionalInteger, optionalReal, optionalText, real, text, type Row } from './rows.ts';
 
@@ -92,6 +92,29 @@ export const parseSearchRows = (rows: readonly Row[]): { rows: SearchRow[]; hasN
     return result;
   }),
 });
+
+// --- Draft classes --------------------------------------------------------------
+
+/**
+ * The span of draft classes search covers: listed players only, so pending and
+ * novelty entries don't stretch it. Everyone listed is on the ATH roster.
+ */
+export const draftRangeQuery = (athKey: PositionKey): Query => ({
+  sql: `
+    select min(p.draft_year) as first_draft, max(p.draft_year) as last_draft
+    from v_roster r
+    join t_player p on p.id = r.player_id
+    where r.position_key = ?`,
+  params: [athKey],
+});
+
+/** Null when nobody is listed. */
+export const parseDraftRangeRow = (row: Row | null): DraftRange | null => {
+  if (row === null) return null;
+  const first = optionalInteger(row, 'first_draft');
+  const last = optionalInteger(row, 'last_draft');
+  return first === null || last === null ? null : { first, last };
+};
 
 // --- Typeahead ------------------------------------------------------------------
 

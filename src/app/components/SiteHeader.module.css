@@ -20,7 +20,6 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  margin-inline-end: auto;
   font-family: var(--font-brand);
   font-weight: 300;
   font-size: 1.25rem;
@@ -60,6 +59,8 @@
 }
 
 .searchTrigger {
+  /* The links sit next to the brand; search alone goes to the far end. */
+  margin-inline-start: auto;
   padding: 0.25rem 1rem;
   border: 1px solid rgb(255 255 255 / 10%);
   border-radius: var(--size-radius);
