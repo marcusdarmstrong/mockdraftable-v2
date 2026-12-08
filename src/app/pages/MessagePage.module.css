@@ -1,0 +1,12 @@
+.page {
+  text-align: center;
+  font-size: 2rem;
+  justify-items: center;
+  margin-top: 5vh;
+}
+
+.icon {
+  display: block;
+  width: 15rem;
+  height: auto;
+}

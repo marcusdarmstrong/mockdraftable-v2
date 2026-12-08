@@ -1,0 +1,56 @@
+/* Colors come from --pos-color, set inline by the component on its own element. */
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.45em;
+  border-radius: var(--size-radius);
+  background-color: var(--pos-color);
+  color: white;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.1em;
+}
+
+.small {
+  font-size: 0.75em;
+}
+
+.large {
+  font-size: 1rem;
+}
+
+.chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 3.25rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--pos-color);
+  border-radius: var(--size-radius);
+  color: var(--pos-color);
+  background-color: var(--color-surface);
+  font: inherit;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  outline-offset: 2px;
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--pos-color) 12%, white);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+  }
+}
+
+.selected {
+  color: white;
+  background-color: var(--pos-color);
+
+  &:hover {
+    background-color: var(--pos-color);
+  }
+}

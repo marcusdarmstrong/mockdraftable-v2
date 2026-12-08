@@ -1,0 +1,124 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "promise", "vitest"],
+  // Every category that flags likely bugs or weak code, as errors. Left out:
+  // "style" and "restriction", which are preference lists with rules that
+  // contradict each other (no-named-export vs prefer-default-export) or ban
+  // language features (async/await, optional chaining).
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error",
+    "pedantic": "error",
+    "nursery": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "env": {
+    "builtin": true,
+    "es2024": true,
+    "browser": true
+  },
+  "settings": {
+    "react": {
+      "version": "19.3"
+    }
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/jsx-key": "error",
+    "react/self-closing-comp": "error",
+    "jsx-a11y/no-autofocus": "off",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "eqeqeq": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "ignoreRestSiblings": true,
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["server-only", "client-only", "*-polyfill", "**/*.css"]
+      }
+    ],
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "typescript/consistent-return": "off",
+    "typescript/no-unsafe-type-assertion": "error",
+    // Asks for deeply readonly parameter types, which DOM, React and Workers
+    // types (Request, Element, event objects) can't satisfy.
+    "typescript/prefer-readonly-parameter-types": "off",
+    // `() => undefined` is how TypeScript code says a callback returns undefined.
+    "unicorn/no-useless-undefined": ["error", { "checkArrowFunctionBody": false }],
+    // Size limits are arbitrary thresholds rather than correctness checks.
+    "eslint/max-lines": "off",
+    "eslint/max-lines-per-function": "off",
+    "import/max-dependencies": "off"
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**", "*.config.ts"],
+      "env": {
+        "node": true,
+        "browser": false
+      }
+    },
+    {
+      // Every module-scope value in the app declares its lifetime (see
+      // lifetimes on npm). Scripts and tests are short-lived processes, so the
+      // distinction between per-request and per-isolate state doesn't apply.
+      "files": ["src/**"],
+      "jsPlugins": ["./scripts/lint/lifetimes-plugin.mjs"],
+      "rules": {
+        "@lifetimes/module-scope-allowlist": [
+          "error",
+          {
+            "allowedWrappers": {
+              "lifetimes": ["readOnly", "requestLocal", "unsafeSingleton", "unsafeGlobalEffect"],
+              "react": ["lazy", "memo", "cache", "createContext", "forwardRef"]
+            }
+          }
+        ],
+        "@lifetimes/module-scope-required": [
+          "error",
+          {
+            "requiredModuleScopeCallables": {
+              "lifetimes": ["readOnly", "requestLocal", "unsafeSingleton", "unsafeGlobalEffect"],
+              "react": ["lazy", "memo", "cache", "createContext", "forwardRef"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "files": ["test/**"],
+      "rules": {
+        "unicorn/consistent-function-scoping": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "dist/**",
+    ".wrangler/**",
+    ".materialized/**",
+    ".data/**",
+    "worker-configuration.d.ts",
+    "**/*.module.css.d.ts"
+  ]
+}

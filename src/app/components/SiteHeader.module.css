@@ -1,0 +1,78 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: var(--size-header);
+  padding: 0.5rem var(--size-gutter);
+  background-image: var(--color-brand-gradient);
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-end: auto;
+  font-family: var(--font-brand);
+  font-weight: 300;
+  font-size: 1.25rem;
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  height: 2.5rem;
+  width: auto;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  order: 3;
+  flex-basis: 100%;
+
+  @media (width >= 36rem) {
+    order: 0;
+    flex-basis: auto;
+  }
+}
+
+.link {
+  color: rgb(255 255 255 / 75%);
+  text-decoration: none;
+
+  &:hover {
+    color: white;
+  }
+}
+
+.linkCurrent {
+  color: white;
+}
+
+.searchTrigger {
+  padding: 0.25rem 1rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: var(--size-radius);
+  background-color: transparent;
+
+  &:hover {
+    border-color: rgb(255 255 255 / 40%);
+  }
+}
+
+.searchIcon {
+  display: block;
+  fill: none;
+  stroke: white;
+  stroke-width: 6;
+}

@@ -1,0 +1,70 @@
+/* --pos-color is set inline on the graph's root element. */
+.spider {
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-graph-ink);
+  stroke-width: 1;
+}
+
+.grid {
+  stroke-opacity: 0.25;
+}
+
+.label {
+  font-size: 16px;
+  fill: var(--color-graph-ink);
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.value {
+  fill: var(--pos-color);
+  fill-opacity: 0.5;
+  stroke: var(--pos-color);
+  stroke-width: 2;
+}
+
+.markerCircle {
+  fill: white;
+  stroke: var(--pos-color);
+  stroke-width: 2;
+}
+
+.markerText {
+  text-anchor: middle;
+  font-size: 12px;
+  font-family: var(--font-numeric);
+  fill: var(--color-graph-ink);
+}
+
+.spark {
+  display: block;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  overflow: visible;
+}
+
+.sparkText {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: var(--font-numeric);
+  font-size: 16px;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}

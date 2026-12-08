@@ -1,0 +1,81 @@
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid;
+  border-radius: var(--size-radius);
+  font: inherit;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.05s,
+    border-color 0.05s;
+  outline: none;
+  outline-offset: 2px;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+  }
+}
+
+.neutral {
+  color: white;
+  border-color: var(--color-neutral);
+  background-color: var(--color-neutral);
+
+  &:hover {
+    background-color: var(--color-neutral-hover);
+  }
+}
+
+.primary {
+  color: white;
+  border-color: var(--color-brand);
+  background-color: var(--color-brand);
+
+  &:hover {
+    background-color: var(--color-brand-strong);
+  }
+}
+
+.current {
+  background-color: var(--color-neutral-active);
+  border-color: var(--color-neutral-active);
+}
+
+.disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.large {
+  display: flex;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+}
+
+.groupedFirst {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.groupedMiddle {
+  border-radius: 0;
+  margin-inline-start: -1px;
+}
+
+.groupedLast {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  margin-inline-start: -1px;
+}
+
+.group {
+  display: inline-flex;
+}

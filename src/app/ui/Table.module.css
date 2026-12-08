@@ -1,0 +1,23 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cell {
+  padding: 0.3rem;
+  border-top: 1px solid var(--color-border);
+  text-align: start;
+}
+
+.head {
+  border-bottom: 2px solid var(--color-border);
+}
+
+.rowHeader {
+  font-weight: normal;
+}
+
+.numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

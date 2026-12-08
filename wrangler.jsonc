@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mockdraftable",
+  // The RSC entry is the Worker; SSR runs as a child environment in the same isolate.
+  "main": "./src/framework/entry.rsc.tsx",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Materialized, read-only site data. Written offline by scripts/materialize.ts
+  // + scripts/publish.ts. Create with: npx wrangler kv namespace create DATA
+  "kv_namespaces": [{ "binding": "DATA", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
+
+  // Source of truth (players, measurements, schools). Create with:
+  //   npx wrangler d1 create mockdraftable
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mockdraftable",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations",
+    },
+  ],
+}

@@ -1,0 +1,10 @@
+.footer {
+  width: min(100% - 2 * var(--size-gutter), 36rem);
+  margin: 0.5rem auto 1.5rem;
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}

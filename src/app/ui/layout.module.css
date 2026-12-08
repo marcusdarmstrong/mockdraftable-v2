@@ -1,0 +1,7 @@
+.narrow {
+  max-width: 36rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}

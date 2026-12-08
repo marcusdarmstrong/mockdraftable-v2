@@ -1,0 +1,67 @@
+{
+  "name": "mockdraftable",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MockDraftable: NFL combine measurables, percentiles, and player comparisons.",
+  "license": "MIT",
+  "author": "Marcus Armstrong",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && wrangler deploy --strict",
+    "css-types": "node scripts/css-module-types.ts",
+    "typecheck": "node scripts/css-module-types.ts && tsc",
+    "lint": "oxlint && stylelint --max-warnings 0 \"src/**/*.css\"",
+    "lint:fix": "oxlint --fix && stylelint --max-warnings 0 --fix \"src/**/*.css\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types",
+    "db:migrate": "wrangler d1 migrations apply DB",
+    "db:import-csv": "node scripts/import-csv.ts",
+    "db:migrate-from-pg": "node scripts/migrate-pg-to-d1.ts",
+    "data:build": "node scripts/materialize.ts",
+    "data:publish": "node scripts/publish.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "dependencies": {
+    "invokers-polyfill": "1.0.5",
+    "lifetimes": "3.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rsc-html-stream": "0.0.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.1",
+    "@cloudflare/workers-types": "5.20261207.1",
+    "@lifetimes/eslint-plugin": "4.0.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "lightningcss": "1.33.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "pg": "8.23.1",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.0"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "allowScripts": {
+    "workerd@1.20261201.1": true,
+    "workerd@1.20261207.1": true,
+    "esbuild@0.28.2": true,
+    "fsevents": false
+  }
+}

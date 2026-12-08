@@ -1,0 +1,10 @@
+/*
+ * The one global stylesheet. It may only register fonts (@font-face), which
+ * don't select or style anything; Stylelint rejects anything else here.
+ */
+@font-face {
+  font-family: 'Maven Pro Light';
+  src: url('../assets/MavenProLight-300.otf') format('opentype');
+  font-weight: 300;
+  font-display: swap;
+}

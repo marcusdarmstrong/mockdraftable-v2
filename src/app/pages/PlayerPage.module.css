@@ -1,0 +1,73 @@
+.bar {
+  position: sticky;
+  top: var(--size-header);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -1.5rem 0 1.5rem;
+  padding-block: 0.5rem;
+  color: white;
+
+  /* Full-bleed band: paint the background out to the viewport edges without changing layout width. */
+  background-color: var(--color-player-bar);
+  box-shadow: 0 0 0 100vmax var(--color-player-bar);
+  clip-path: inset(0 -100vmax);
+}
+
+.name {
+  margin: 0;
+  font-weight: 200;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-areas: 'measurables' 'about' 'comparisons' 'embed';
+
+  @container (width >= 48rem) {
+    grid-template:
+      'about measurables' auto
+      'comparisons measurables' 1fr
+      'embed embed' auto
+      / 5fr 7fr;
+  }
+}
+
+.measurables {
+  grid-area: measurables;
+  min-width: 0;
+}
+
+.about {
+  grid-area: about;
+}
+
+.comparisons {
+  grid-area: comparisons;
+}
+
+.embed {
+  grid-area: embed;
+}
+
+.facts {
+  margin: 0;
+}
+
+.term {
+  font-weight: 700;
+}
+
+.detail {
+  margin: 0 0 0.75rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

@@ -1,0 +1,34 @@
+/* Design tokens. Root puts this class on <html>, so every element inherits
+   them. Custom properties may only be declared here (Stylelint enforces it),
+   and var() may only name these or the few set inline from TypeScript
+   (src/app/ui/style.ts). */
+
+.tokens {
+  --color-brand: #46b77b;
+  --color-brand-strong: #349463;
+  --color-brand-strong-hover: color-mix(in oklab, #349463, black 25%);
+  --color-brand-gradient: linear-gradient(to right, #46b77b, #349463);
+  --color-text: #212529;
+  --color-text-muted: #6c757d;
+  --color-graph-ink: #464a4c;
+  --color-surface: #fff;
+  --color-surface-muted: #f8f9fa;
+  --color-border: #dee2e6;
+  --color-input-border: #ced4da;
+  --color-neutral: #868e96;
+  --color-neutral-hover: color-mix(in oklab, #868e96, black 15%);
+  --color-neutral-active: color-mix(in oklab, #868e96, black 30%);
+  --color-player-bar: #6d6e70;
+  --color-warning-bg: #fff3cd;
+  --color-warning-text: #856404;
+  --color-focus-ring: color-mix(in srgb, #46b77b 25%, transparent);
+  --font-ui: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+  --font-brand: 'Maven Pro Light', system-ui, sans-serif;
+  --font-numeric: 'Arvo', georgia, serif;
+  --font-mono: ui-monospace, sfmono-regular, menlo, monospace;
+  --size-radius: 0.25rem;
+  --size-radius-large: 0.5rem;
+  --size-header: 3.5rem;
+  --size-gutter: 1rem;
+  --color-edge: rgb(0 0 0 / 12.5%);
+}

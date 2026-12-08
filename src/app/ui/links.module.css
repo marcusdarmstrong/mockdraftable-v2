@@ -1,0 +1,26 @@
+.link {
+  color: var(--color-brand-strong);
+  text-underline-offset: 0.15em;
+  outline: none;
+  outline-offset: 2px;
+  border-radius: var(--size-radius);
+
+  &:hover {
+    color: var(--color-brand-strong-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+  }
+}
+
+/* A button that looks like a link. */
+.button {
+  composes: link;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
