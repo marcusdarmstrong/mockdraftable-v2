@@ -252,8 +252,21 @@ npm run data:build -- --remote && npm run data:publish -- --remote
 npm run deploy
 ```
 
-Then attach `www.mockdraftable.com` as a custom domain on the Worker, and turn
-on "Always Use HTTPS" (this replaces the old `require-https` middleware).
+`npm run deploy` serves the site at `mockdraftable.<account>.workers.dev`, so it
+can be checked before any DNS change. To move `www.mockdraftable.com` over from
+Heroku:
+
+1. Add the `mockdraftable.com` zone to Cloudflare and check the imported DNS
+   records.
+2. Mail: the domain uses Namecheap's email forwarding, which stops working once
+   Namecheap no longer serves the DNS. Set up the same forwards in Cloudflare
+   Email Routing before switching nameservers.
+3. Switch the nameservers at Namecheap to the ones Cloudflare assigns.
+4. Attach `www.mockdraftable.com` as a Custom Domain on the Worker, add a
+   redirect rule from `mockdraftable.com` to `https://www.mockdraftable.com`
+   (replacing Namecheap's URL redirect), and turn on "Always Use HTTPS" (this
+   replaces the old `require-https` middleware).
+5. Keep the Heroku app running for a few days as a fallback, then shut it down.
 
 **Plan:** this needs Workers Paid ($5/mo). A publish writes one KV key per
 player (≈5.7k at 2017 scale, more today), which is over the free tier's 1,000
@@ -271,7 +284,7 @@ that appears in both matches.
 - **Percentile ties:** the original stored distributions as `Float32Array`, so
   values like 4.41s never tied with themselves and got arbitrarily nudged up or
   down. Ties are now averaged as intended. Roughly a quarter of percentiles move,
-  by at most ±5.
+  almost all by at most ±5 (a few by 6 on sparsely measured drills).
 - **Comparisons:** the original's top-10 buffer silently dropped the 11th
   player it scanned. Lists now always hold the true 10 nearest, so about 3% of
   lists swap in a closer player.
@@ -287,6 +300,13 @@ that appears in both matches.
   prefixes, then substrings, newest class first.
 - **New players** (imported via the CLI) appear in search and typeahead
   immediately rather than after a restart, initially without computed data.
+- **Invalid measurements:** production Postgres held one measurement stored as
+  `NaN` (a 2021 pro day wingspan). The import drops non-finite measurements.
+  The original included it in its wingspan statistics, which broke wingspan
+  percentiles and linebacker comparisons at every position that player is
+  eligible for (ATH, LB, OBLB, ILB).
+- **Draft class range** in search spans listed players only; a novelty entry
+  no longer stretches it back to 1967.
 - **No accounts:** contributor sign-up, login and the add-player page are
   gone, and `t_user` isn't migrated. Players and measurements are added only
   through the CLI (`db:import-csv`).

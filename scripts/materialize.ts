@@ -172,7 +172,9 @@ const playerRecords: PlayerRecord[] = timed('comparisons', () =>
   }),
 );
 
-const drafts = players.map((p) => p.draft);
+// Search's draft-class range spans listed players only, not pending or novelty
+// entries (one novelty player is in the 1967 class).
+const drafts = players.filter((p) => p.status === 'OKAY').map((p) => p.draft);
 const meta: MetaRecord = {
   generatedAt: new Date().toISOString(),
   minDraftYear: Math.min(...drafts),
