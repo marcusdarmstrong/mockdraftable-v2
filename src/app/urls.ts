@@ -2,6 +2,9 @@ import { ATH } from '../domain/positions.ts';
 import type { SearchOptions } from '../domain/search.ts';
 import type { PlayerId, PositionId } from '../domain/types.ts';
 
+/** The site's one public origin. The bare domain and plain HTTP redirect here. */
+export const SITE_URL = 'https://www.mockdraftable.com';
+
 /** Player page URL; the position is omitted when it's the player's default. */
 export const playerHref = (id: PlayerId, positionId?: PositionId, primary?: PositionId) =>
   positionId !== undefined && positionId !== primary

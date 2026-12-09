@@ -5,6 +5,7 @@ import { Root } from '../app/Root.tsx';
 import { resolveRoute } from '../app/router.tsx';
 import { typeahead } from '../server/data.ts';
 import { DataUnavailableError } from '../server/kv.ts';
+import { canonicalRedirect } from './canonical.ts';
 import type * as SsrEntry from './entry.ssr.tsx';
 import { errorPage } from './error-page.ts';
 import { RSC_CONTENT_TYPE, type RscPayload } from './shared.ts';
@@ -62,6 +63,8 @@ export default readOnly<ExportedHandler<Env>>({
     // lifetimes, so requestLocal can't be used from code that only SSR runs.
     runInRequestScope(async (): Promise<Response> => {
       const url = new URL(request.url);
+      const redirect = canonicalRedirect(url);
+      if (redirect !== null) return redirect;
       try {
         if (url.pathname === '/api/typeahead') return await handleTypeahead(url);
         return await handleRequest(request, url);

@@ -5,12 +5,11 @@ import { SiteFooter } from './components/SiteFooter.tsx';
 import { SiteHeader } from './components/SiteHeader.tsx';
 import type { PageRoute } from './router.tsx';
 import { cx } from './ui/cx.ts';
+import { SITE_URL } from './urls.ts';
 
 import './ui/fonts.css';
 import styles from './Root.module.css';
 import tokens from './ui/tokens.module.css';
-
-const SITE_URL = 'https://www.mockdraftable.com';
 
 export function Root({ route }: { route: PageRoute }) {
   return (

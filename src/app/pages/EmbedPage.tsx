@@ -8,11 +8,9 @@ import { cx } from '../ui/cx.ts';
 import { TextLink } from '../ui/links.tsx';
 import { PlayerList } from '../ui/PlayerList.tsx';
 import { PositionBadge } from '../ui/positions.tsx';
-import { embedHref, playerHref } from '../urls.ts';
+import { embedHref, playerHref, SITE_URL } from '../urls.ts';
 
 import styles from './EmbedPage.module.css';
-
-const SITE_URL = 'https://www.mockdraftable.com';
 
 export type EmbedTab = 'GRAPH' | 'MEASURABLES' | 'COMPARISONS';
 

@@ -16,6 +16,14 @@
     "issues": { "enabled": true },
   },
 
+  // www.mockdraftable.com serves the site; the bare domain only redirects to it,
+  // as does plain HTTP (src/framework/canonical.ts). As Custom Domains, their DNS
+  // records and certificates are managed by Cloudflare.
+  "routes": [
+    { "pattern": "www.mockdraftable.com", "custom_domain": true },
+    { "pattern": "mockdraftable.com", "custom_domain": true },
+  ],
+
   // Materialized, read-only site data. Written offline by scripts/materialize.ts
   // + scripts/publish.ts. Create with: npx wrangler kv namespace create DATA
   "kv_namespaces": [{ "binding": "DATA", "id": "414d140c93c647daaa837cfbd73adff7" }],

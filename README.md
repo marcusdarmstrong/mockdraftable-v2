@@ -252,21 +252,14 @@ npm run data:build -- --remote && npm run data:publish -- --remote
 npm run deploy
 ```
 
-`npm run deploy` serves the site at `mockdraftable.<account>.workers.dev`, so it
-can be checked before any DNS change. To move `www.mockdraftable.com` over from
-Heroku:
-
-1. Add the `mockdraftable.com` zone to Cloudflare and check the imported DNS
-   records.
-2. Mail: the domain uses Namecheap's email forwarding, which stops working once
-   Namecheap no longer serves the DNS. Set up the same forwards in Cloudflare
-   Email Routing before switching nameservers.
-3. Switch the nameservers at Namecheap to the ones Cloudflare assigns.
-4. Attach `www.mockdraftable.com` as a Custom Domain on the Worker, add a
-   redirect rule from `mockdraftable.com` to `https://www.mockdraftable.com`
-   (replacing Namecheap's URL redirect), and turn on "Always Use HTTPS" (this
-   replaces the old `require-https` middleware).
-5. Keep the Heroku app running for a few days as a fallback, then shut it down.
+The `mockdraftable.com` zone is on Cloudflare. `npm run deploy` attaches
+`www.mockdraftable.com` and `mockdraftable.com` to the Worker as Custom Domains
+(`routes` in `wrangler.jsonc`), so Cloudflare manages their DNS records and
+certificates. The Worker redirects the bare domain and plain HTTP to
+`https://www.mockdraftable.com` (`src/framework/canonical.ts`), replacing
+Namecheap's URL redirect and the old `require-https` middleware. The site is
+also served at `mockdraftable.<account>.workers.dev`, without redirects, for
+checking a deploy.
 
 **Plan:** this needs Workers Paid ($5/mo). A publish writes one KV key per
 player (≈5.7k at 2017 scale, more today), which is over the free tier's 1,000
