@@ -262,13 +262,16 @@ also served at `mockdraftable.<account>.workers.dev`, without redirects, for
 checking a deploy.
 
 **Deploys** run on Cloudflare's Workers Builds, connected to this repository's
-`main` branch (Workers & Pages → mockdraftable → Settings → Build). Each push
-to `main` runs:
+`main` branch (Workers & Pages → mockdraftable → Settings → Build):
 
-- Build command: _(empty)_
-- Deploy command: `npm run deploy` (`vite build`, then `wrangler deploy --strict`)
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy --strict` (pushes to `main`)
+- Non-production branch deploy command: `npx wrangler versions upload` (other
+  branches: uploads a version without deploying it)
 - Build variable `NODE_VERSION=26`, matching `.nvmrc`
-- Builds for non-production branches: off
+
+Both wrangler commands use what `vite build` wrote to `dist/` (it points wrangler
+at `dist/rsc/wrangler.json`).
 
 GitHub Actions only checks (typecheck, lint, format, test, build); it never
 deploys. `npm run deploy` from a laptop still works for a manual deploy.
