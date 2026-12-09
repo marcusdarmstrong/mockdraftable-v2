@@ -41,7 +41,9 @@ async function handleRequest(request: Request, url: URL): Promise<Response> {
     ...securityHeaders(route.layout === 'embed'),
     // Search reads live D1 data, so pages are revalidated on every request, and
     // only the browser may store them (no CDN or other shared caches).
-    'cache-control': 'private, no-cache',
+    // no-transform: Cloudflare serves the HTML as the Worker wrote it, without
+    // injecting scripts (Web Analytics) or rewriting markup.
+    'cache-control': 'private, no-cache, no-transform',
     vary: 'accept',
   });
 
