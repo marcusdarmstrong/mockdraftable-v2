@@ -5,7 +5,16 @@
   "main": "./src/framework/entry.rsc.tsx",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  "observability": { "enabled": true },
+  // Workers Logs (console output + one invocation log per request), automatic
+  // tracing of fetch/KV/D1 calls, and real-time Issues, all queryable in the
+  // dashboard under Workers > mockdraftable > Observability. Sampling rates are
+  // 0–1; lower them if traffic outgrows the plan's included event volume.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 1 },
+    "issues": { "enabled": true },
+  },
 
   // Materialized, read-only site data. Written offline by scripts/materialize.ts
   // + scripts/publish.ts. Create with: npx wrangler kv namespace create DATA
