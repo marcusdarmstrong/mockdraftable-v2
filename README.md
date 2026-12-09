@@ -261,6 +261,18 @@ Namecheap's URL redirect and the old `require-https` middleware. The site is
 also served at `mockdraftable.<account>.workers.dev`, without redirects, for
 checking a deploy.
 
+**Deploys** run on Cloudflare's Workers Builds, connected to this repository's
+`main` branch (Workers & Pages → mockdraftable → Settings → Build). Each push
+to `main` runs:
+
+- Build command: _(empty)_
+- Deploy command: `npm run deploy` (`vite build`, then `wrangler deploy --strict`)
+- Build variable `NODE_VERSION=26`, matching `.nvmrc`
+- Builds for non-production branches: off
+
+GitHub Actions only checks (typecheck, lint, format, test, build); it never
+deploys. `npm run deploy` from a laptop still works for a manual deploy.
+
 **Plan:** this needs Workers Paid ($5/mo). A publish writes one KV key per
 player (≈5.7k at 2017 scale, more today), which is over the free tier's 1,000
 writes/day. The data is about 135MB of KV at 2017 scale. A search

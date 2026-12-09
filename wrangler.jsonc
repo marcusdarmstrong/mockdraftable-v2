@@ -23,6 +23,10 @@
     { "pattern": "www.mockdraftable.com", "custom_domain": true },
     { "pattern": "mockdraftable.com", "custom_domain": true },
   ],
+  // Listing routes would otherwise turn the workers.dev URL off. It stays on for
+  // checking a deploy; per-version preview URLs aren't used.
+  "workers_dev": true,
+  "preview_urls": false,
 
   // Materialized, read-only site data. Written offline by scripts/materialize.ts
   // + scripts/publish.ts. Create with: npx wrangler kv namespace create DATA
