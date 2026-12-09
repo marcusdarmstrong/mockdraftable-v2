@@ -266,8 +266,10 @@ checking a deploy.
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy --strict` (pushes to `main`)
-- Non-production branch deploy command: `npx wrangler versions upload` (other
-  branches: uploads a version without deploying it)
+- Non-production branch deploy command: `npx wrangler preview` (other branches:
+  a Preview named after the branch, with its own URL, updated on each push; it
+  reads the production D1 and KV, which is safe because the Worker never
+  writes to them)
 - Build variable `NODE_VERSION=26`, matching `.nvmrc`
 
 Both wrangler commands use what `vite build` wrote to `dist/` (it points wrangler
