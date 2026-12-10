@@ -1,10 +1,8 @@
 // Per-position derived data.
 //
-// Offline, the materializer uses all of this to precompute percentiles for
-// every (player, position) pair and comparisons for every (player, eligible
-// position) pair. Online, the Worker only ever runs nearestPlayers(), for the
-// rare player viewed against a position they aren't listed at; percentiles are
-// always read, never computed.
+// Offline only: the materializer uses all of this to precompute percentiles
+// and comparisons for every (player, position) pair. The Worker reads them and
+// never computes either.
 
 import { nearest, zVector, type Candidate } from './comparisons.ts';
 import { allMeasurables, getMeasurableByKey } from './measurables.ts';

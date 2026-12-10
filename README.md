@@ -46,11 +46,12 @@ drift apart.
 
 **KV** holds what the materializer computes in TypeScript:
 
-| Key           | Contents                                                                                                                     |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `player/<id>` | player, primary position, best measurements, percentiles at **every** position, top-10 comparisons at each eligible position |
-| `stats/<pos>` | count/mean/stddev per measurable (position pages)                                                                            |
-| `meta`        | positions with listed players                                                                                                |
+| Key                | Contents                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `player/<id>`      | player, primary position, best measurements, percentiles at **every** position, top-10 comparisons at each eligible position |
+| `comparisons/<id>` | top-10 comparisons (player ids and scores) at every other position with a roster                                             |
+| `stats/<pos>`      | count/mean/stddev per measurable (position pages)                                                                            |
+| `meta`             | positions with listed players                                                                                                |
 
 `publish` overwrites records in place and deletes the ones the build no longer
 has (removed players). It isn't atomic: the Worker lets the edge cache each
@@ -68,10 +69,12 @@ At request time:
   KV reads of those players' records for spark-graph percentiles and position
   badges. Search reflects live data, so new players appear immediately, without
   a badge or graph until the next publish. **Typeahead** works the same way.
-- **The Worker never computes a percentile.** The only on-demand computation is
-  comparisons for a player viewed at a position they aren't listed at (say, a
-  WR compared against slot receivers): a nearest-neighbor scan of that
-  position's roster, read from `v_roster`/`v_best_measurement`.
+- **The Worker never computes a percentile or a comparison.** A player viewed
+  at a position they aren't listed at (say, a WR compared against slot
+  receivers) reads that position's comparison ids and scores from
+  `comparisons/<id>`, then the compared players' records. That used to be a
+  nearest-neighbor scan of the position's roster from D1, which read hundreds
+  of thousands of rows a view through the views and was nearly all of D1's cost.
 
 - **Rendering** uses `@vitejs/plugin-rsc` with `@cloudflare/vite-plugin`. The RSC
   and SSR environments both run in the Worker. Pages are server components.

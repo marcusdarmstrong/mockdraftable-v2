@@ -13,11 +13,9 @@ import {
   legacyIdQuery,
   parseDraftRangeRow,
   parseLegacyIdRow,
-  parseRosterRows,
   parseSearchRows,
   parseTypeaheadRows,
   parseUnpublishedPlayerRow,
-  rosterMeasurementsQuery,
   searchQuery,
   typeaheadQuery,
   unpublishedPlayerQuery,
@@ -255,13 +253,5 @@ describe('lookups', () => {
   it('reads players from the source tables', () => {
     expect(parseUnpublishedPlayerRow(first(unpublishedPlayerQuery('free-agent')))?.name).toBe('Free Agent');
     expect(parseUnpublishedPlayerRow(first(unpublishedPlayerQuery('nobody')))).toBeNull();
-  });
-  it('lists a roster with best measurements, including players with none', () => {
-    const roster = parseRosterRows(all(rosterMeasurementsQuery(221)));
-    expect(roster.map((r) => [r.player.id, r.measurements.map((m) => m.measurement)])).toEqual([
-      ['marlon-lucky', [4.4]],
-      ['mystery-back', [4.55]],
-      ['fullback-runner', [4.7]],
-    ]);
   });
 });

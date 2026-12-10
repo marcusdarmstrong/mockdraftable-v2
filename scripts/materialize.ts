@@ -1,7 +1,7 @@
 // Precomputes what the site needs but SQL can't reasonably compute, and writes
 // it out as KV bulk upload files: each player's primary position, their
-// percentiles at every position, their comparable players at each eligible
-// position, and per-position statistics.
+// percentiles and comparable players at every position, and per-position
+// statistics.
 //
 // Inputs come from the D1 views in migrations/ (eligibility, best measurements,
 // roster membership): the same rules the Worker's search queries use, so the
@@ -17,7 +17,13 @@ import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { parseArgs } from 'node:util';
 
-import { kvKeys, type KvKey, type MetaRecord, type PlayerRecord } from '../src/data/kv-schema.ts';
+import {
+  kvKeys,
+  type ComparisonsRecord,
+  type KvKey,
+  type MetaRecord,
+  type PlayerRecord,
+} from '../src/data/kv-schema.ts';
 import { integer, optionalText, real, text } from '../src/data/rows.ts';
 import { orderMeasurements } from '../src/domain/measurables.ts';
 import {
@@ -172,6 +178,20 @@ const playerRecords: PlayerRecord[] = timed('comparisons', () =>
   }),
 );
 
+console.log('Computing comparisons at every other position');
+// For viewing a player against a position they aren't listed at (a WR among
+// slot receivers), so the Worker never scans a roster.
+const otherComparisons = timed('other comparisons', () =>
+  players.map((player): [PlayerId, ComparisonsRecord] => {
+    const record: ComparisonsRecord = {};
+    for (const [pos, { pool }] of rosters) {
+      if (player.positions.all.includes(pos)) continue;
+      record[pos] = nearestPlayers(player, pool).map(({ id, score }) => [id, score]);
+    }
+    return [player.id, record];
+  }),
+);
+
 const meta: MetaRecord = {
   generatedAt: new Date().toISOString(),
   positions: sortPositionIds(positions.map((p) => p.id).filter((id) => rosters.has(id))),
@@ -185,6 +205,7 @@ const put = <T>(key: KvKey<T>, value: NoInfer<T>) => entries.push({ key: key.nam
 
 put(kvKeys.meta(), meta);
 for (const record of playerRecords) put(kvKeys.player(record.player.id), record);
+for (const [id, record] of otherComparisons) put(kvKeys.comparisons(id), record);
 for (const [pos, { stats }] of rosters) put(kvKeys.stats(pos), stats);
 
 const KV_MAX_VALUE_BYTES = 25 * 1024 * 1024;

@@ -30,6 +30,7 @@ export const kvKeys = readOnly({
   meta: () => key<MetaRecord>('meta'),
   player: (id: PlayerId) => key<PlayerRecord>(`player/${id}`),
   stats: (pos: PositionId) => key<StatsRecord>(`stats/${pos}`),
+  comparisons: (id: PlayerId) => key<ComparisonsRecord>(`comparisons/${id}`),
 });
 
 export interface MetaRecord {
@@ -50,3 +51,13 @@ export interface PlayerRecord {
 
 /** `stats/{pos}` */
 export type StatsRecord = PositionStatistics;
+
+/**
+ * `comparisons/{id}`: a player's comparable players at every position that has
+ * a roster but that they aren't listed at, as [playerId, score] pairs, most
+ * similar first. Kept out of the player record, and down to ids and scores,
+ * because most views are at a listed position and shouldn't pay to read these;
+ * the comparable players' summaries and percentiles come from their own
+ * player records.
+ */
+export type ComparisonsRecord = Partial<Record<PositionId, Array<[PlayerId, number]>>>;

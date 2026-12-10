@@ -7,11 +7,9 @@ import {
   legacyIdQuery,
   parseDraftRangeRow,
   parseLegacyIdRow,
-  parseRosterRows,
   parseSearchRows,
   parseTypeaheadRows,
   parseUnpublishedPlayerRow,
-  rosterMeasurementsQuery,
   searchQuery,
   typeaheadQuery,
   unpublishedPlayerQuery,
@@ -28,13 +26,14 @@ import {
   type PlayerSummary,
   type PositionId,
 } from '../domain/types.ts';
-import { buildComparisonPool, nearestPlayers, zeroPercentiles, type PlayerPositionView } from '../domain/views.ts';
+import { zeroPercentiles, type PlayerPositionView } from '../domain/views.ts';
 import { DataUnavailableError, readRecord } from './kv.ts';
 
 // Reads come from two places: D1 for anything that's a query over the source
 // tables (search, typeahead, lookups), and KV for what the materializer
 // computed (player records with primary positions, percentiles and
-// comparisons; position statistics).
+// comparisons; position statistics). Player pages never touch D1 unless the
+// player was added since the last publish.
 
 const all = async (query: Query) =>
   (
@@ -92,32 +91,24 @@ export const resolveLegacyId = async (oldId: number): Promise<PlayerId | null> =
   parseLegacyIdRow(await first(legacyIdQuery(oldId)));
 
 /**
- * A player's percentiles and comparisons at a position. Both are precomputed
- * for the positions the player is listed at, and percentiles for every other
- * position too. Comparisons at any other position (say, a WR viewed against
- * slot receivers) are found on demand from that position's live roster.
+ * A player's percentiles and comparisons at a position, all precomputed.
+ * Comparisons at the positions the player is listed at are in their record;
+ * at any other position (say, a WR viewed against slot receivers) they're ids
+ * and scores in comparisons/{id}, filled in from those players' records.
  */
 export const getPlayerView = async (record: PlayerRecord, pos: PositionId): Promise<PlayerPositionView> => {
   const percentiles = record.percentiles[pos] ?? zeroPercentiles(record.player.measurements);
   const precomputed = record.comparisons[pos];
-  const position = getPositionById(pos);
-  if (precomputed || !position) return { percentiles, comparisons: precomputed ?? [] };
+  if (precomputed) return { percentiles, comparisons: precomputed };
 
-  const [rows, stats] = await Promise.all([all(rosterMeasurementsQuery(position.key)), getStats(pos)]);
-  const roster = parseRosterRows(rows);
-  if (!stats || roster.length === 0) return { percentiles, comparisons: [] };
-  const pool = buildComparisonPool(
-    roster.map(({ player, measurements }) => ({ id: player.id, measurements })),
-    stats,
-  );
-  const nearest = nearestPlayers(record.player, pool);
-  const records = await getPlayerRecords(nearest.map((n) => n.id));
-  const listed = new Map(roster.map(({ player }) => [player.id, player]));
-  const comparisons = nearest.map(({ id, score }, i): Comparison => {
+  const nearest = (await readRecord(kvKeys.comparisons(record.player.id)))?.[pos] ?? [];
+  const records = await getPlayerRecords(nearest.map(([id]) => id));
+  // A record can be missing only mid-publish, for a player the publish removed.
+  const comparisons = nearest.flatMap(([, score], i): Comparison[] => {
     const comparable = records[i];
     return comparable
-      ? { score, player: toSummary(comparable.player), percentiles: comparable.percentiles[pos] ?? [] }
-      : { score, player: listed.get(id)!, percentiles: [] };
+      ? [{ score, player: toSummary(comparable.player), percentiles: comparable.percentiles[pos] ?? [] }]
+      : [];
   });
   return { percentiles, comparisons };
 };

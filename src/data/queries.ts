@@ -9,7 +9,7 @@ import { readOnly } from 'lifetimes';
 import { getMeasurableById } from '../domain/measurables.ts';
 import { SEARCH_PAGE_SIZE, type DraftRange, type SearchOptions } from '../domain/search.ts';
 import type { Measurement, PlayerId, PlayerSummary, PositionKey } from '../domain/types.ts';
-import { integer, optionalInteger, optionalReal, optionalText, real, text, type Row } from './rows.ts';
+import { integer, optionalInteger, optionalReal, optionalText, text, type Row } from './rows.ts';
 
 export interface Query {
   sql: string;
@@ -157,40 +157,6 @@ export const typeaheadQuery = (query: string, limit = 5): Query => ({
 });
 
 export const parseTypeaheadRows = (rows: readonly Row[]): PlayerSummary[] => rows.map((row) => parsePlayerSummary(row));
-
-// --- Comparisons ----------------------------------------------------------------
-
-export interface RosterPlayer {
-  player: PlayerSummary;
-  measurements: Measurement[];
-}
-
-/** Every listed player at a position with their best measurements, in player-key order. */
-export const rosterMeasurementsQuery = (positionKey: PositionKey): Query => ({
-  sql: `
-    select ${PLAYER_COLUMNS}, b.measurable_id, b.measurement, b.source
-    from v_roster r
-    join t_player p on p.id = r.player_id
-    left join t_school s on s.id = p.school_id
-    left join v_best_measurement b on b.player_id = p.id
-    where r.position_key = ?
-    order by p.id, b.measurable_id`,
-  params: [positionKey],
-});
-
-export const parseRosterRows = (rows: readonly Row[]): RosterPlayer[] => {
-  const players = new Map<number, RosterPlayer>();
-  for (const row of rows) {
-    const key = integer(row, 'player_key');
-    let entry = players.get(key);
-    if (!entry) players.set(key, (entry = { player: parsePlayerSummary(row), measurements: [] }));
-    const measurableKey = optionalInteger(row, 'measurable_id');
-    if (measurableKey !== null) {
-      entry.measurements.push({ measurableKey, measurement: real(row, 'measurement'), source: integer(row, 'source') });
-    }
-  }
-  return [...players.values()];
-};
 
 // --- Lookups --------------------------------------------------------------------
 
