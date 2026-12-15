@@ -269,10 +269,13 @@ checking a deploy.
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy --strict` (pushes to `main`)
-- Non-production branch deploy command: `npx wrangler preview` (other branches:
-  a Preview named after the branch, with its own URL, updated on each push; it
-  reads the production D1 and KV, which is safe because the Worker never
-  writes to them)
+- Non-production branch deploy command:
+  `npx wrangler preview --name "$WORKERS_CI_BRANCH"` (other branches: a
+  Preview named after the branch, with its own URL, updated on each push).
+  Workers Builds checks out a commit rather than the branch, so wrangler can't
+  find the branch name on its own and it has to be passed with `--name`. The
+  `previews` block in `wrangler.jsonc` binds Previews to the production D1 and
+  KV, which is safe because the Worker never writes to them.
 - Build variable `NODE_VERSION=26`, matching `.nvmrc`
 
 Both wrangler commands use what `vite build` wrote to `dist/` (it points wrangler

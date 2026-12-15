@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":pinAllExceptPeerDependencies", "helpers:pinGitHubActionDigests"],
+  "timezone": "America/New_York",
+  "schedule": ["before 9am on monday"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 9am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Wrangler, the Vite plugin and workers-types move together with workerd",
+      "groupName": "Cloudflare",
+      "matchPackageNames": ["wrangler", "@cloudflare/vite-plugin", "@cloudflare/workers-types"]
+    },
+    {
+      "description": "Lint and format tooling",
+      "groupName": "lint and format tooling",
+      "matchPackageNames": ["oxlint", "oxlint-tsgolint", "oxfmt", "stylelint", "stylelint-config-standard"]
+    }
+  ]
+}
