@@ -43,4 +43,17 @@
       "migrations_dir": "migrations",
     },
   ],
+
+  // Branch builds (wrangler preview) bind the production KV and D1. That's
+  // safe because the Worker only reads them; a Preview never writes data.
+  "previews": {
+    "kv_namespaces": [{ "binding": "DATA", "id": "414d140c93c647daaa837cfbd73adff7" }],
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "mockdraftable",
+        "database_id": "ab9ef57f-b43a-4425-9d20-ecd28928889e",
+      },
+    ],
+  },
 }
