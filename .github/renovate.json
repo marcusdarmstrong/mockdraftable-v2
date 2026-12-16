@@ -10,6 +10,19 @@
   },
   "packageRules": [
     {
+      "description": "Automerge patch updates and pins once CI and the Workers build pass. Skip 0.x packages, where a patch can break.",
+      "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    },
+    {
+      "description": "Automerge minor updates to devDependencies. Majors always wait for review.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    },
+    {
       "description": "Wrangler, the Vite plugin and workers-types move together with workerd",
       "groupName": "Cloudflare",
       "matchPackageNames": ["wrangler", "@cloudflare/vite-plugin", "@cloudflare/workers-types"]
